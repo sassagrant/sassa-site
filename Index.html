@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SASSA Status Check - Check Your Grant Status Online</title>
+  <meta name="description" content="Check your SASSA grant status instantly. Get real-time updates on your social grant payments, view payment schedules, and find contact information for SASSA offices.">
+  <meta name="keywords" content="SASSA, SASSA status check, grant status, social grants, South Africa, SASSA payment dates">
+  <link rel="canonical" href="https://sassacheck.com/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e7a46',
+            secondary: '#f5a623',
+            success: '#22c55e',
+            warning: '#f59e0b',
+            pending: '#f97316',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .status-approved { background: #22c55e; color: white; }
+    .status-declined { background: #ef4444; color: white; }
+    .status-pending { background: #f97316; color: white; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white border-b shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="https://sassacheck.com/" class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-primary rounded-lg flex items-center justify-center">
+          <span class="text-white font-bold text-lg">S</span>
+        </div>
+        <span class="text-lg font-semibold">SASSA Check</span>
+      </a>
+      <nav class="hidden md:flex gap-6">
+        <a href="#status-check" class="text-gray-600 hover:text-primary">Status Check</a>
+        <a href="#payment-schedule" class="text-gray-600 hover:text-primary">Payment Schedule</a>
+        <a href="#contact" class="text-gray-600 hover:text-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-b from-green-50 to-gray-50">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <a href="https://sassacheck.com/" class="hover:text-primary transition-colors">SASSA Status Check</a>
+      </h1>
+      <p class="text-lg text-gray-600 mb-10">
+        Check your SASSA grant status instantly using our online tool below - simply enter your ID number and phone number to get real-time updates on your social grant payments.
+      </p>
+
+      <!-- Status Checker Form -->
+      <div id="status-check" class="bg-white rounded-xl shadow-lg p-6 md:p-8 max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold mb-2">SASSA Status Check</h2>
+        <p class="text-gray-500 mb-6">Enter your details below to check your grant status instantly</p>
+        
+        <div class="space-y-4">
+          <div class="text-left">
+            <label for="id-number" class="block text-sm font-medium mb-2">ID Number</label>
+            <input type="text" id="id-number" placeholder="Enter your 13-digit ID number" maxlength="13" 
+              class="w-full px-4 py-3 text-lg border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+          </div>
+          <div class="text-left">
+            <label for="mobile-number" class="block text-sm font-medium mb-2">Mobile Number</label>
+            <input type="text" id="mobile-number" placeholder="Enter your registered mobile number" maxlength="15"
+              class="w-full px-4 py-3 text-lg border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+          </div>
+          <button id="check-btn" class="w-full py-4 text-lg font-semibold bg-secondary text-gray-900 rounded-lg hover:bg-yellow-500 transition-colors">
+            Check Status
+          </button>
+        </div>
+
+        <div id="loader" class="hidden py-4 text-center text-gray-600">
+          <svg class="animate-spin h-8 w-8 mx-auto text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <p class="mt-2">Checking status...</p>
+        </div>
+
+        <div id="error-message" class="hidden mt-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-600"></div>
+        <div id="result" class="mt-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use -->
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-6">How to Use the SASSA Status Check Tool</h2>
+      <p class="text-gray-600 text-center leading-relaxed">
+        Using the SASSA status check tool is quick and simple. Enter your 13-digit South African ID number in the first field, then add your registered cellphone number in the second field. Click the "Check Status" button and the system will instantly display your grant status, showing whether your application is approved, pending, or requires attention. Make sure to use the same phone number you registered with SASSA to ensure accurate results.
+      </p>
+    </div>
+  </section>
+
+  <!-- Payment Schedule -->
+  <section id="payment-schedule" class="py-12 bg-gray-100">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="p-6 border-b">
+          <h2 class="text-xl font-bold">SASSA Payment Schedule 2026</h2>
+          <p class="text-gray-500">Plan your finances with the official payment dates for different grant types</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-4 py-3 text-left font-semibold">Month</th>
+                <th class="px-4 py-3 text-left font-semibold">Older Persons Grant</th>
+                <th class="px-4 py-3 text-left font-semibold">Disability Grants</th>
+                <th class="px-4 py-3 text-left font-semibold">Children's Grants</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y">
+              <tr><td class="px-4 py-3 font-medium">Jan 2026</td><td class="px-4 py-3">6 Jan 2026</td><td class="px-4 py-3">7 Jan 2026</td><td class="px-4 py-3">8 Jan 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Feb 2026</td><td class="px-4 py-3">3 Feb 2026</td><td class="px-4 py-3">4 Feb 2026</td><td class="px-4 py-3">5 Feb 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Mar 2026</td><td class="px-4 py-3">3 Mar 2026</td><td class="px-4 py-3">4 Mar 2026</td><td class="px-4 py-3">5 Mar 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Apr 2026</td><td class="px-4 py-3">2 Apr 2026</td><td class="px-4 py-3">3 Apr 2026</td><td class="px-4 py-3">6 Apr 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">May 2026</td><td class="px-4 py-3">6 May 2026</td><td class="px-4 py-3">7 May 2026</td><td class="px-4 py-3">8 May 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Jun 2026</td><td class="px-4 py-3">3 Jun 2026</td><td class="px-4 py-3">4 Jun 2026</td><td class="px-4 py-3">5 Jun 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Jul 2026</td><td class="px-4 py-3">2 Jul 2026</td><td class="px-4 py-3">3 Jul 2026</td><td class="px-4 py-3">6 Jul 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Aug 2026</td><td class="px-4 py-3">5 Aug 2026</td><td class="px-4 py-3">6 Aug 2026</td><td class="px-4 py-3">7 Aug 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Sep 2026</td><td class="px-4 py-3">2 Sep 2026</td><td class="px-4 py-3">3 Sep 2026</td><td class="px-4 py-3">4 Sep 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Oct 2026</td><td class="px-4 py-3">2 Oct 2026</td><td class="px-4 py-3">5 Oct 2026</td><td class="px-4 py-3">6 Oct 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Nov 2026</td><td class="px-4 py-3">4 Nov 2026</td><td class="px-4 py-3">5 Nov 2026</td><td class="px-4 py-3">6 Nov 2026</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Dec 2026</td><td class="px-4 py-3">2 Dec 2026</td><td class="px-4 py-3">3 Dec 2026</td><td class="px-4 py-3">4 Dec 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternative Methods -->
+  <section class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-2">Alternative Ways to Check Your Status</h2>
+      <p class="text-gray-500 text-center mb-8">Can't use the online tool? Try these other methods</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">WhatsApp Status Check</h3>
+          <p class="text-gray-600 text-sm mb-4">Save the official SASSA WhatsApp number and send "Hi" to start.</p>
+          <p class="text-xl font-mono font-bold text-primary">082 046 8553</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">USSD Code Method</h3>
+          <p class="text-gray-600 text-sm mb-4">Dial this code from any cellphone - free on most networks.</p>
+          <p class="text-xl font-mono font-bold text-primary">*134*7737#</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">SMS Status Check</h3>
+          <p class="text-gray-600 text-sm mb-4">Send an SMS with your ID number (standard rates apply).</p>
+          <p class="text-xl font-mono font-bold text-primary">32249</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status Guide -->
+  <section class="py-12 bg-gray-100">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-2">Understanding Your Status Results</h2>
+      <p class="text-gray-500 text-center mb-8">Learn what different status messages mean</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-green-50 rounded-xl p-6">
+          <div class="flex items-start gap-4">
+            <svg class="w-8 h-8 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div>
+              <h3 class="font-semibold text-lg text-green-700">Approved</h3>
+              <p class="text-sm text-gray-600 mt-1">Your grant is active and you'll receive payments according to the schedule.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-orange-50 rounded-xl p-6">
+          <div class="flex items-start gap-4">
+            <svg class="w-8 h-8 text-orange-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div>
+              <h3 class="font-semibold text-lg text-orange-700">Pending</h3>
+              <p class="text-sm text-gray-600 mt-1">Your application is still being processed. This usually takes 1-3 months.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-yellow-50 rounded-xl p-6">
+          <div class="flex items-start gap-4">
+            <svg class="w-8 h-8 text-yellow-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            <div>
+              <h3 class="font-semibold text-lg text-yellow-700">Suspended</h3>
+              <p class="text-sm text-gray-600 mt-1">There's an issue that needs attention. Visit your nearest SASSA office.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-red-50 rounded-xl p-6">
+          <div class="flex items-start gap-4">
+            <svg class="w-8 h-8 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div>
+              <h3 class="font-semibold text-lg text-red-700">Declined</h3>
+              <p class="text-sm text-gray-600 mt-1">Your application didn't meet criteria. You can appeal within 90 days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-8">Contact SASSA</h2>
+      <div class="grid md:grid-cols-3 gap-6 text-center">
+        <div class="bg-gray-50 rounded-xl p-6">
+          <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Toll-Free Helpline</h3>
+          <p class="text-2xl font-bold text-primary">0800 60 1011</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6">
+          <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Email</h3>
+          <a href="mailto:grantsenquiries@sassa.gov.za" class="text-primary hover:underline text-sm">grantsenquiries@sassa.gov.za</a>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6">
+          <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Office Hours</h3>
+          <p class="text-gray-600">Mon - Fri</p>
+          <p class="font-semibold">7:30am - 4:00pm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appeal CTA -->
+  <section class="py-12 bg-primary text-white">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-2xl font-bold mb-4">Need to Appeal a Decision?</h2>
+      <p class="text-green-100 mb-6">
+        If your grant is declined or cancelled, you have the right to appeal within 90 days. Submit your appeal with supporting documents.
+      </p>
+      <a href="https://sassacheck.com/how-to-sassa-appeal-online/" target="_blank" rel="noopener noreferrer" 
+        class="inline-block px-6 py-3 bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-100 transition-colors">
+        Submit an Appeal Online
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-8">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+              <span class="text-white font-bold">S</span>
+            </div>
+            <span class="font-semibold text-white">SASSA Check</span>
+          </div>
+          <p class="text-sm">Check your SASSA grant status instantly. Stay informed about your social grant payments.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-white mb-4">Quick Links</h3>
+          <div class="flex flex-col gap-2 text-sm">
+            <a href="#status-check" class="hover:text-white">Status Check</a>
+            <a href="#contact" class="hover:text-white">Contact SASSA</a>
+            <a href="https://www.sassa.gov.za" target="_blank" class="hover:text-white">Official SASSA Website</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-semibold text-white mb-4">Contact</h3>
+          <div class="text-sm space-y-1">
+            <p>Toll-Free: 0800 60 1011</p>
+            <p>Email: grantsenquiries@sassa.gov.za</p>
+            <p>Hours: Mon-Fri, 7:30am - 4:00pm</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-6 text-center text-sm">
+        <p>&copy; 2024 <a href="https://sassacheck.com/" class="hover:text-white">SASSA Status Check</a>. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Input validation - only allow numbers
+    document.getElementById('id-number').addEventListener('input', function(e) {
+      this.value = this.value.replace(/\D/g, '').slice(0, 13);
+    });
+    document.getElementById('mobile-number').addEventListener('input', function(e) {
+      this.value = this.value.replace(/\D/g, '').slice(0, 15);
+    });
+
+    // Status check functionality
+    document.getElementById('check-btn').addEventListener('click', async function() {
+      const idNumber = document.getElementById('id-number').value.trim();
+      const mobileNumber = document.getElementById('mobile-number').value.trim();
+      const loader = document.getElementById('loader');
+      const errorEl = document.getElementById('error-message');
+      const resultEl = document.getElementById('result');
+
+      // Reset
+      errorEl.classList.add('hidden');
+      resultEl.innerHTML = '';
+
+      // Validation
+      if (!idNumber || idNumber.length !== 13) {
+        errorEl.textContent = 'Please enter a valid 13-digit ID number.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if (!mobileNumber || mobileNumber.length < 10) {
+        errorEl.textContent = 'Please enter a valid mobile number (at least 10 digits).';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      loader.classList.remove('hidden');
+
+      try {
+        const response = await fetch(`https://sassacheck.com/sassa-check.php?idnumber=${encodeURIComponent(idNumber)}&mobile=${encodeURIComponent(mobileNumber)}`);
+        const data = await response.json();
+        loader.classList.add('hidden');
+
+        if (!data.success) {
+          errorEl.textContent = data.error || 'Failed to fetch status. Please try again.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        const d = data.data;
+        let html = `
+          <div class="p-4 bg-gray-100 rounded-lg space-y-2 text-left">
+            <div class="flex justify-between"><span class="text-gray-500">Application ID</span><span class="font-semibold">${d.appId || 'N/A'}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">ID Number</span><span class="font-semibold">${d.idnumber || 'N/A'}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Status</span><span class="font-semibold">${d.status || 'N/A'}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">SAPO</span><span class="font-semibold">${d.raw?.sapo || 'N/A'}</span></div>
+          </div>
+        `;
+
+        if (d.outcomes && d.outcomes.length) {
+          html += '<div class="mt-4 space-y-2 text-left"><h4 class="font-semibold">Payment History</h4>';
+          d.outcomes.forEach(o => {
+            let colorClass = 'bg-gray-200';
+            if (o.outcome === 'approved') colorClass = 'status-approved';
+            else if (o.outcome === 'declined') colorClass = 'status-declined';
+            else if (o.outcome === 'pending') colorClass = 'status-pending';
+
+            html += `
+              <div class="rounded-lg overflow-hidden border border-gray-200">
+                <div class="px-4 py-2 ${colorClass}">${o.period || ''} - ${o.outcome || ''}</div>
+                <div class="px-4 py-3 bg-white text-sm">
+                  <p><span class="font-medium">Payday:</span> ${o.payday || 'N/A'}</p>
+                  <p><span class="font-medium">Reason:</span> ${o.reason || 'N/A'}</p>
+                </div>
+              </div>
+            `;
+          });
+          html += '</div>';
+        }
+
+        resultEl.innerHTML = html;
+
+      } catch (err) {
+        loader.classList.add('hidden');
+        errorEl.textContent = 'Error fetching data. Please check your connection and try again.';
+        errorEl.classList.remove('hidden');
+        console.error(err);
+      }
+    });
+  </script>
+
+</body>
+</html>
